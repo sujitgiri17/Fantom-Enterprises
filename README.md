@@ -73,3 +73,9 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
 >>>>>>> 8632df4 (Initial commit)
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the root folder and add the following variables:
+GMAIL_USER=YOUR GMAIL
+GMAIL_PASS = YOUR GMAIL APP PASSWORD
