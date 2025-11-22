@@ -1,0 +1,430 @@
+@import '../../styles/_media';
+
+// Wrap everything in a more specific selector to avoid conflicts
+.BannerSlider_container {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+    isolation: isolate; // Create new stacking context
+
+    .BannerSlider_wrapper {
+        width: 100%;
+        height: auto;
+        position: relative;
+        z-index: 1;
+
+        img {
+            width: 100vw !important;
+            height: auto !important;
+            object-fit: cover !important;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+            will-change: transform, opacity;
+            filter: brightness(0.7) contrast(1.1) !important;
+
+            @include mobile {
+                height: 50vh !important;
+                width: 100% !important;
+            }
+        }
+
+        #react-slick {
+            position: relative;
+            z-index: 2;
+
+            // Enhanced dots with higher specificity
+            .slick-dots {
+                bottom: 40px !important;
+                display: flex !important;
+                justify-content: center !important;
+                gap: 12px !important;
+                list-style: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                
+                li {
+                    width: auto !important;
+                    height: auto !important;
+                    margin: 0 !important;
+                    
+                    button {
+                        width: 12px !important;
+                        height: 12px !important;
+                        padding: 0 !important;
+                        border-radius: 50% !important;
+                        background: rgba(255, 255, 255, 0.3) !important;
+                        border: 2px solid rgba(255, 255, 255, 0.5) !important;
+                        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+                        text-indent: -9999px !important;
+                        overflow: hidden !important;
+                        
+                        &:hover {
+                            background: rgba(255, 255, 255, 0.6) !important;
+                            transform: scale(1.2) !important;
+                        }
+
+                        &:before {
+                            display: none !important;
+                            content: '' !important;
+                        }
+                    }
+
+                    &.slick-active button {
+                        background: #DE0000 !important;
+                        border-color: #DE0000 !important;
+                        box-shadow: 0 0 20px rgba(222, 0, 0, 0.6) !important;
+                        transform: scale(1.3) !important;
+                    }
+                }
+            }
+
+            .Image_wrapper {
+                position: relative;
+                
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: linear-gradient(
+                        135deg,
+                        rgba(0, 0, 0, 0.3) 0%,
+                        rgba(222, 0, 0, 0.1) 50%,
+                        rgba(0, 0, 0, 0.4) 100%
+                    );
+                    z-index: 1;
+                    pointer-events: none;
+                }
+
+                img {
+                    max-height: 650px !important;
+                    object-fit: cover !important;
+                    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+                    will-change: transform, opacity;
+                    display: block !important;
+
+                    @include mobile {
+                        height: 100vh !important;
+                        max-height: 100vh !important;
+                    }
+                }
+
+                // Parallax effect on slide change
+                &.slick-active img {
+                    transform: scale(1.05) !important;
+                }
+            }
+
+            // Slide transition effects
+            .slick-slide {
+                transition: all 0.8s ease !important;
+                
+                &:not(.slick-active) {
+                    opacity: 0.8 !important;
+                    transform: scale(0.98) !important;
+                }
+            }
+
+            // Override any conflicting slick styles
+            .slick-track {
+                display: flex !important;
+                align-items: stretch !important;
+            }
+
+            .slick-list {
+                overflow: hidden !important;
+                position: relative !important;
+            }
+        }
+    }
+
+    .Banner_text_wrapper {
+        position: absolute !important;
+        top: 50% !important; // Changed from 32% to 50% for perfect center
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important; // Changed to center both horizontally and vertically
+        width: 700px !important;
+        max-width: 90vw !important;
+        color: white !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2.5rem !important;
+        justify-content: center !important;
+        align-items: center !important;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        z-index: 100 !important; // Higher z-index to ensure it's above other content
+        padding: 40px !important;
+        background: rgba(0, 0, 0, 0.2) !important;
+        backdrop-filter: blur(15px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 25px !important;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+        opacity: 0;
+        animation: fadeInUp 1.2s ease forwards !important;
+        animation-delay: 0.5s;
+
+        @include mobile {
+            width: 90% !important;
+            left: 50% !important;
+            top: 50% !important; // Changed from 25% to 50% for mobile center
+            transform: translate(-50%, -50%) !important; // Center on mobile too
+            padding: 30px 20px !important;
+            gap: 2rem !important;
+        }
+
+        .Main_text {
+            font-size: 52px !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+            font-weight: 700 !important;
+            word-break: break-word !important;
+            background: linear-gradient(
+                135deg,
+                #ffffff 0%,
+                #f8f9fa 50%,
+                #e9ecef 100%
+            ) !important;
+            background-clip: text !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInFromBottom 1s ease forwards !important;
+            animation-delay: 0.8s;
+            margin: 0 !important;
+
+            @include mobile {
+                font-size: 36px !important;
+                line-height: 1.1 !important;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 3px;
+                background: linear-gradient(90deg, #DE0000, #FF4444);
+                border-radius: 2px;
+                animation: expandLine 1s ease forwards;
+                animation-delay: 1.5s;
+            }
+        }
+
+        .Sub_text {
+            font-size: 18px !important;
+            line-height: 1.6 !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            max-width: 600px !important;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInFromBottom 1s ease forwards !important;
+            animation-delay: 1.2s;
+            margin: 0 !important;
+
+            @include mobile {
+                font-size: 16px !important;
+                line-height: 1.5 !important;
+            }
+        }
+
+        button {
+            padding: 18px 40px !important;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05)) !important;
+            color: #fff !important;
+            border: 2px solid rgba(255, 255, 255, 0.3) !important;
+            font-weight: 700 !important;
+            font-size: 16px !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            width: fit-content !important;
+            cursor: pointer !important;
+            border-radius: 50px !important;
+            position: relative !important;
+            overflow: hidden !important;
+            backdrop-filter: blur(10px) !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            animation: slideInFromBottom 1s ease forwards !important;
+            animation-delay: 1.6s;
+            font-family: inherit !important;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent
+                );
+                transition: left 0.6s ease;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, #DE0000, #FF4444);
+                opacity: 0;
+                transition: all 0.4s ease;
+                border-radius: 50px;
+                z-index: -1;
+            }
+
+            &:hover {
+                color: #fff !important;
+                border-color: #DE0000 !important;
+                transform: translateY(-3px) scale(1.05) !important;
+                box-shadow: 0 15px 40px rgba(222, 0, 0, 0.4) !important;
+
+                &::before {
+                    left: 100%;
+                }
+
+                &::after {
+                    opacity: 1;
+                }
+            }
+
+            &:active {
+                transform: translateY(-1px) scale(1.02) !important;
+            }
+        }
+    }
+
+    // Floating animation for the entire text wrapper
+    .Banner_text_wrapper.loaded {
+        animation: float 6s ease-in-out infinite !important;
+        animation-delay: 3s;
+    }
+}
+
+// Animations with higher specificity - Updated for new centering
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%) scale(0.9); // Updated for centered positioning
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1); // Updated for centered positioning
+    }
+}
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes expandLine {
+    from {
+        width: 0;
+    }
+    to {
+        width: 120px;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(-50%, -50%); // Updated for centered positioning
+    }
+    50% {
+        transform: translate(-50%, calc(-50% - 10px)); // Updated for centered positioning
+    }
+}
+
+// Enhanced slide animations with higher specificity
+.BannerSlider_container .slick-slide {
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+.BannerSlider_container .slick-slide.slick-active {
+    .Image_wrapper img {
+        transform: scale(1.02) !important;
+        filter: brightness(0.8) contrast(1.2) saturate(1.1) !important;
+    }
+}
+
+// Additional responsive enhancements
+@media (max-width: 1024px) {
+    .BannerSlider_container .Banner_text_wrapper {
+        width: 85% !important;
+        padding: 30px 25px !important;
+        
+        .Main_text {
+            font-size: 42px !important;
+        }
+        
+        button {
+            padding: 16px 32px !important;
+            font-size: 14px !important;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .BannerSlider_container .Banner_text_wrapper {
+        padding: 25px 20px !important;
+        gap: 1.5rem !important;
+        
+        .Main_text {
+            font-size: 28px !important;
+            
+            &::after {
+                width: 80px !important;
+            }
+        }
+        
+        .Sub_text {
+            font-size: 14px !important;
+        }
+        
+        button {
+            padding: 14px 28px !important;
+            font-size: 13px !important;
+        }
+    }
+}
+
+// Reset any potential conflicts from other components
+.BannerSlider_container {
+    * {
+        box-sizing: border-box;
+    }
+    
+    // Ensure no interference from global styles
+    p, h1, h2, h3, h4, h5, h6 {
+        margin: 0 !important;
+    }
+    
+    button {
+        outline: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+    }
+}

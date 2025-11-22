@@ -1,0 +1,250 @@
+@import '../../styles/_media';
+
+.ProductList_container {
+  padding: 2rem 6rem;
+  
+  @include mobile {
+    padding: 1rem;
+  }
+  
+  .Breadcrumbs_container {
+    text-transform: capitalize;
+    margin-bottom: 2rem;
+    font-size: 14px;
+    
+    .Breadcrumbs_wrapper {
+      color: black;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      
+      a {
+        color: black;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        
+        &:hover {
+          color: #de0000;
+        }
+      }
+
+      .Root_page,
+      span {
+        color: darkgray;
+      }
+    }
+  }
+
+  .ProductList_container_wrapper {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    
+    @include mobile {
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .Left_side {
+      width: 282px;
+      padding: 2.7rem 1.5rem;
+      background-color: #fcfbf7;
+      height: fit-content;
+      flex-shrink: 0;
+      
+      @include mobile {
+        width: 100%;
+        padding: 1.5rem 1rem;
+        order: 2;
+      }
+      
+      .Heading {
+        font-size: 22px;
+        font-weight: 500;
+        padding-bottom: 2.7rem;
+        margin: 0;
+        
+        @include mobile {
+          font-size: 20px;
+          padding-bottom: 1.5rem;
+        }
+      }
+
+      .List_wrapper {
+        ul {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          list-style: none;
+          font-family: "Clash Grotesk", sans-serif;
+          margin: 0;
+          padding: 0;
+          
+          @include mobile {
+            gap: 16px;
+          }
+          
+          li {
+            cursor: pointer;
+            transition: color 0.2s ease;
+            
+            &:hover {
+              color: #de0000;
+            }
+          }
+        }
+      }
+    }
+
+    .Right_side {
+      flex: 1;
+      max-width: 900px;
+      min-width: 0;
+      
+      @include mobile {
+        max-width: 100%;
+        order: 1;
+        width: 100%;
+      }
+
+      .Details_wrapper {
+        .Heading_wrapper {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          flex-wrap: wrap;
+          
+          @include mobile {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+          }
+          
+          .Heading {
+            font-size: 36px;
+            font-weight: 500;
+            margin: 0;
+            line-height: 1.2;
+            
+            @include mobile {
+              font-size: 28px;
+            }
+          }
+
+          .Count {
+            color: #de0000;
+            font-size: 16px;
+            
+            @include mobile {
+              font-size: 14px;
+            }
+          }
+        }
+
+        .Info_text {
+          line-height: 24px;
+          padding: 1rem 0 2rem;
+          border-bottom: 1px solid #e0e0e0;
+          margin-bottom: 2rem;
+          margin-top: 1rem;
+          
+          @include mobile {
+            padding: 0.75rem 0 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 14px;
+            line-height: 22px;
+          }
+        }
+      }
+
+      .Product_list_Container {
+        .Product_list_wrapper {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
+          gap: 1.3rem;
+          
+          @include mobile {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+          }
+
+          .Slider_img_wrapper {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            
+            &:hover {
+              transform: translateY(-4px);
+              
+              .Img_wrapper {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+              }
+            }
+            
+            .Img_wrapper {
+              background: #f7f7f7;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              height: 282px;
+              width: 100%;
+              transition: box-shadow 0.2s ease;
+              overflow: hidden;
+              
+              @include mobile {
+                height: 180px;
+              }
+              
+              img {
+                max-width: 202px;
+                max-height: 172px;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+                
+                @include mobile {
+                  max-width: 130px;
+                  max-height: 110px;
+                }
+              }
+            }
+
+            .Details_wrapper {
+              display: flex;
+              flex-direction: column;
+              gap: 0.5rem;
+              margin: 1rem 0;
+              padding: 0 0.25rem;
+              
+              @include mobile {
+                margin: 0.75rem 0;
+                gap: 0.25rem;
+              }
+
+              .Brand_name {
+                color: #283047;
+                font-weight: 500;
+                font-size: 16px;
+                
+                @include mobile {
+                  font-size: 14px;
+                }
+              }
+              
+              .Product_title {
+                font-size: 14px;
+                color: #666;
+                line-height: 1.4;
+                
+                @include mobile {
+                  font-size: 12px;
+                  line-height: 1.3;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

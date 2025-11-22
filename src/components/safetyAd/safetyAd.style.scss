@@ -1,0 +1,483 @@
+@import '../../styles/_media';
+
+// Enhanced variables for better theming
+:root {
+    --primary-red: #DE0000;
+    --gradient-red: linear-gradient(135deg, #DE0000 0%, #FF4444 100%);
+    --text-dark: #1a1a1a;
+    --text-gray: #666666;
+    --background-cream: #FCFBF7;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+    --shadow-heavy: 0 15px 35px rgba(222, 0, 0, 0.15);
+}
+
+.SafetyAd_container {
+    display: grid;
+    justify-content: center;
+    background: var(--background-cream);
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(222, 0, 0, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(222, 0, 0, 0.02) 0%, transparent 50%);
+    margin-top: 3rem;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    // Subtle animated background pattern
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 100px,
+                rgba(222, 0, 0, 0.005) 100px,
+                rgba(222, 0, 0, 0.005) 200px
+            );
+        pointer-events: none;
+        animation: backgroundShift 20s linear infinite;
+    }
+
+    @keyframes backgroundShift {
+        0% { transform: translateX(-200px); }
+        100% { transform: translateX(0); }
+    }
+
+    @include mobile {
+        padding: 1rem;
+        margin-top: 0rem;
+    }
+
+    .Heading {
+        font-size: clamp(28px, 4vw, 36px);
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 3rem;
+        padding-top: 0.5rem;
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--text-dark);
+        text-align: center;
+        position: relative;
+        z-index: 20;
+
+        // Gradient text effect for key words
+        background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-red) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+        // Animated underline
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gradient-red);
+            border-radius: 2px;
+            animation: expandLine 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes expandLine {
+            to { width: 80px; }
+        }
+
+        @include mobile {
+            font-size: 28px;
+            padding: 0rem 0rem 1rem;
+            line-height: 1.3;
+            width: unset;
+            margin: 2rem auto 1rem;
+            margin-top: 0rem;
+        }
+    }
+
+            .Details_wrapper {
+        display: flex;
+        gap: 3rem;
+        padding-bottom: 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 15;
+
+        @include mobile {
+            flex-direction: column;
+            padding-bottom: 2rem;
+            gap: 2rem;
+        }
+
+        .Left_side_wrapper {
+            position: relative;
+            flex: 1;
+            margin-top: 2rem;
+
+            .Main_img {
+                position: relative;
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: var(--shadow-light);
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+                &:hover {
+                    transform: translateY(-8px);
+                    box-shadow: var(--shadow-heavy);
+                }
+
+                // Enhanced backdrop effect
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: -15px;
+                    left: -15px;
+                    right: -15px;
+                    bottom: -15px;
+                    background: var(--gradient-red);
+                    border-radius: 25px;
+                    z-index: -1;
+                    opacity: 0.1;
+                    transition: opacity 0.3s ease;
+                }
+
+                &:hover::before {
+                    opacity: 0.2;
+                }
+
+                img {
+                    --mask: radial-gradient(75px at 100% 0, #0000 98%, #000);
+                    -webkit-mask: var(--mask);
+                    mask: var(--mask);
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                    transition: transform 0.4s ease;
+                    border-radius: 20px;
+
+                    @include mobile {
+                        max-width: 100%;
+                        -webkit-mask: unset;
+                        mask: unset;
+                        border-radius: 15px;
+                    }
+                }
+
+                // Subtle overlay effect
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: linear-gradient(135deg, rgba(222, 0, 0, 0.1) 0%, transparent 100%);
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                    border-radius: 20px;
+
+                    @include mobile {
+                        border-radius: 15px;
+                    }
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                }
+            }
+
+            // Modern floating badge with premium design
+            .Ads_img_wrapper {
+                position: absolute;
+                top: -40px;
+                right: -40px;
+                z-index: 5;
+
+                .Ads_img_inner_wrapper {
+                    position: relative;
+                    width: 140px;
+                    height: 140px;
+
+                    @include mobile {
+                        display: none;
+                    }
+
+                    // Premium badge container
+                    .Ads_img {
+                        position: absolute;
+                        top: 20px;
+                        left: 20px;
+                        width: 100px;
+                        height: 100px;
+                        border-radius: 20px;
+                        object-fit: cover;
+                        box-shadow: 
+                            0 8px 32px rgba(222, 0, 0, 0.3),
+                            0 4px 16px rgba(0, 0, 0, 0.1);
+                        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                        z-index: 3;
+                        border: 3px solid white;
+
+                        &:hover {
+                            transform: scale(1.05) rotate(2deg);
+                            box-shadow: 
+                                0 12px 40px rgba(222, 0, 0, 0.4),
+                                0 6px 20px rgba(0, 0, 0, 0.15);
+                        }
+                    }
+
+                    // Remove old circle image styles
+                    .Circle_img {
+                        display: none;
+                    }
+
+                    // Modern geometric background
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 140px;
+                        height: 140px;
+                        background: var(--gradient-red);
+                        border-radius: 25px;
+                        opacity: 0.15;
+                        animation: morphShape 8s ease-in-out infinite;
+                        z-index: 1;
+                    }
+
+                    // Animated accent elements
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: -10px;
+                        right: -10px;
+                        width: 30px;
+                        height: 30px;
+                        background: var(--gradient-red);
+                        border-radius: 50%;
+                        animation: bounce 2s ease-in-out infinite;
+                        z-index: 2;
+                    }
+
+                    // Additional floating elements
+                    .floating-accent {
+                        position: absolute;
+                        background: var(--gradient-red);
+                        border-radius: 50%;
+                        animation: floatAround 6s ease-in-out infinite;
+
+                        &:nth-child(1) {
+                            width: 8px;
+                            height: 8px;
+                            top: 10px;
+                            left: -5px;
+                            animation-delay: 0s;
+                        }
+
+                        &:nth-child(2) {
+                            width: 12px;
+                            height: 12px;
+                            bottom: 5px;
+                            right: -8px;
+                            animation-delay: -2s;
+                        }
+
+                        &:nth-child(3) {
+                            width: 6px;
+                            height: 6px;
+                            top: 50%;
+                            left: -10px;
+                            animation-delay: -4s;
+                        }
+                    }
+
+                    @keyframes morphShape {
+                        0%, 100% { 
+                            transform: rotate(0deg) scale(1);
+                            border-radius: 25px;
+                        }
+                        25% { 
+                            transform: rotate(90deg) scale(1.05);
+                            border-radius: 30px;
+                        }
+                        50% { 
+                            transform: rotate(180deg) scale(1);
+                            border-radius: 35px;
+                        }
+                        75% { 
+                            transform: rotate(270deg) scale(1.05);
+                            border-radius: 30px;
+                        }
+                    }
+
+                    @keyframes bounce {
+                        0%, 100% { 
+                            transform: translateY(0) scale(1);
+                            opacity: 0.8;
+                        }
+                        50% { 
+                            transform: translateY(-8px) scale(1.1);
+                            opacity: 1;
+                        }
+                    }
+
+                    @keyframes floatAround {
+                        0%, 100% { 
+                            transform: translateY(0px) translateX(0px);
+                            opacity: 0.6;
+                        }
+                        33% { 
+                            transform: translateY(-5px) translateX(3px);
+                            opacity: 1;
+                        }
+                        66% { 
+                            transform: translateY(2px) translateX(-2px);
+                            opacity: 0.8;
+                        }
+                    }
+                }
+            }
+        }
+
+        .Right_side_wrapper {
+            width: 100%;
+            max-width: 486px;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            gap: 2rem;
+            margin-bottom: 4px;
+
+            @include mobile {
+                width: unset;
+                max-width: unset;
+            }
+
+            .Long_text {
+                line-height: 1.7;
+                font-weight: 400;
+                font-size: 16px;
+                color: var(--text-gray);
+                position: relative;
+
+                // Highlight important text
+                b, strong {
+                    color: var(--text-dark);
+                    font-weight: 600;
+                    background: linear-gradient(135deg, var(--primary-red) 0%, #FF6B6B 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+            }
+
+            button {
+                padding: 16px 32px;
+                font-weight: 600;
+                font-size: 16px;
+                border: 2px solid transparent;
+                background: linear-gradient(var(--background-cream), var(--background-cream)) padding-box,
+                           var(--gradient-red) border-box;
+                color: var(--primary-red);
+                width: fit-content;
+                cursor: pointer;
+                border-radius: 50px;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: var(--shadow-light);
+
+                // Sliding background effect
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: var(--gradient-red);
+                    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    z-index: -1;
+                }
+
+                // Button text
+                span {
+                    position: relative;
+                    z-index: 2;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    transition: transform 0.2s ease;
+
+                    &::after {
+                        content: '→';
+                        font-size: 18px;
+                        transition: transform 0.3s ease;
+                    }
+                }
+
+                &:hover {
+                    color: white;
+                    transform: translateY(-2px);
+                    box-shadow: var(--shadow-medium);
+
+                    &::before {
+                        left: 0;
+                    }
+
+                    span::after {
+                        transform: translateX(3px);
+                    }
+                }
+
+                &:active {
+                    transform: translateY(0);
+                }
+
+                // Add arrow if not present in HTML
+                &:not(:has(span))::after {
+                    content: ' →';
+                    font-size: 18px;
+                    transition: transform 0.3s ease;
+                }
+
+                &:hover:not(:has(span))::after {
+                    transform: translateX(3px);
+                }
+            }
+        }
+    }
+
+    // Floating decorative elements
+    &::after {
+        content: '';
+        position: absolute;
+        top: 20%;
+        right: 10%;
+        width: 60px;
+        height: 60px;
+        background: rgba(222, 0, 0, 0.05);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+        z-index: 1;
+    }
+
+    @keyframes float {
+        0%, 100% { 
+            transform: translateY(0px);
+            opacity: 0.5;
+        }
+        50% { 
+            transform: translateY(-20px);
+            opacity: 0.8;
+        }
+    }
+}

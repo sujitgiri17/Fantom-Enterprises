@@ -1,0 +1,569 @@
+@import '../../styles/_media';
+
+.Brand_carousel_wrapper {
+  margin: 1.5rem auto 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  @include mobile {
+    margin: 1rem auto;
+    padding: 0 8px;
+  }
+
+  // Enhanced Header Section
+  .carousel-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+
+    @include mobile {
+      gap: 1rem;
+      margin: 0 auto 1.5rem;
+      padding: 0 0.5rem;
+    }
+
+    @media (max-width: 480px) {
+      margin: 0 auto 1rem;
+      gap: 0.5rem;
+    }
+  }
+
+  .carousel-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+    background: linear-gradient(135deg, #DE0000 0%, #0047AB 50%, #FF4444 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .speed-controls {
+    display: flex;
+    gap: 0.5rem;
+
+    @include mobile {
+      gap: 0.3rem;
+      display: none;
+    }
+  }
+
+  .speed-btn {
+    padding: 0.5rem 1rem;
+    border: 2px solid #0047AB;
+    background: transparent;
+    color: #0047AB;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+
+    &:hover {
+      background: linear-gradient(135deg, #DE0000, #0047AB);
+      color: white;
+      border-color: #DE0000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(222, 0, 0, 0.3);
+    }
+
+    &.active {
+      background: linear-gradient(135deg, #DE0000, #0047AB);
+      color: white;
+      border-color: transparent;
+    }
+
+    @include mobile {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  .marquee {
+    margin: 0 auto;
+    max-width: 1200px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    box-sizing: border-box;
+    position: relative;
+
+    @include mobile {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    &.paused .marquee-content {
+      animation-play-state: paused;
+    }
+
+    &.speed-slow .marquee-content {
+      animation-duration: 25s;
+      
+      @include mobile {
+        animation-duration: 20s;
+      }
+    }
+
+    &.speed-normal .marquee-content {
+      animation-duration: 15s;
+      
+      @include mobile {
+        animation-duration: 12s;
+      }
+    }
+
+    &.speed-fast .marquee-content {
+      animation-duration: 8s;
+      
+      @include mobile {
+        animation-duration: 6s;
+      }
+    }
+  }
+
+  .marquee-content {
+    width: 100%;
+    display: flex;
+    line-height: 30px;
+    animation: marquee 15s linear infinite;
+
+    @include mobile {
+      animation-duration: 12s;
+    }
+  }
+
+  .list-inline {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 6rem;
+    list-style: none;
+    padding: 2em;
+    margin: 0;
+
+    @include mobile {
+      padding: 1.5rem 0;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 480px) {
+      gap: 2rem;
+      padding: 1rem 0;
+    }
+
+    img {
+      max-width: 150px;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      
+      @include mobile {
+        max-width: 100px;
+      }
+
+      @media (max-width: 480px) {
+        max-width: 80px;
+      }
+    }
+
+    .brand-item {
+      position: relative;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+
+      &:hover {
+        transform: scale(1.05);
+        
+        @include mobile {
+          transform: scale(1.02);
+        }
+      }
+    }
+
+    .brand-image-container {
+      position: relative;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 
+        0 8px 32px rgba(222, 0, 0, 0.12),
+        0 2px 8px rgba(0, 71, 171, 0.08);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      border: 1px solid rgba(0, 71, 171, 0.1);
+      backdrop-filter: blur(10px);
+
+      @include mobile {
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: 
+          0 4px 16px rgba(222, 0, 0, 0.08),
+          0 1px 4px rgba(0, 71, 171, 0.06);
+      }
+
+      @media (max-width: 480px) {
+        padding: 0.8rem;
+        border-radius: 10px;
+      }
+
+      // Simple hover effect - just elevate and enhance shadow
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 
+          0 20px 40px rgba(222, 0, 0, 0.15),
+          0 8px 16px rgba(0, 71, 171, 0.12);
+        border-color: rgba(222, 0, 0, 0.2);
+
+        @include mobile {
+          transform: translateY(-2px);
+          box-shadow: 
+            0 8px 20px rgba(222, 0, 0, 0.1),
+            0 2px 8px rgba(0, 71, 171, 0.08);
+        }
+
+        img {
+          transform: scale(1.05);
+        }
+      }
+
+      img {
+        transition: transform 0.3s ease;
+      }
+    }
+  }
+
+  // Enhanced Stats Section
+  .carousel-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #fff0f5 0%, #f0f4ff 50%, #fff0f5 100%);
+    border-radius: 20px;
+    box-shadow: 
+      0 8px 32px rgba(222, 0, 0, 0.12),
+      0 4px 16px rgba(0, 71, 171, 0.08);
+
+    @include mobile {
+      gap: 1.5rem;
+      margin: 2rem auto 0;
+      padding: 1.5rem 1rem;
+      border-radius: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 480px) {
+      gap: 1rem;
+      padding: 1.2rem 0.8rem;
+      margin: 1.5rem auto 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      position: relative;
+      flex: 1;
+      min-width: 80px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 3px;
+        background: linear-gradient(135deg, #DE0000 0%, #0047AB 50%, #FF4444 100%);
+        border-radius: 2px;
+        
+        @include mobile {
+          width: 20px;
+          height: 2px;
+          bottom: -8px;
+        }
+      }
+
+      &.hide-on-small {
+        @media (max-width: 480px) {
+          display: none;
+        }
+      }
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #DE0000 0%, #0047AB 50%, #FF4444 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+
+      @include mobile {
+        font-size: 1.8rem;
+        margin-bottom: 0.3rem;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+
+      @include mobile {
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 0.7rem;
+      }
+    }
+  }
+
+  // Mobile-only trust badge styling
+  .mobile-trust-badge {
+    display: none;
+    
+    @include mobile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 1.5rem auto 0;
+      padding: 0.8rem 1.5rem;
+      background: linear-gradient(135deg, #DE0000 0%, #0047AB 100%);
+      color: white;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 16px rgba(222, 0, 0, 0.3);
+      max-width: fit-content;
+    }
+
+    .trust-text {
+      position: relative;
+      
+      &::before {
+        content: '✓';
+        margin-right: 0.5rem;
+        font-weight: bold;
+      }
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-33.333%);
+    }
+  }
+
+  // Gradient fade effect on sides
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50px;
+    z-index: 1;
+    pointer-events: none;
+    
+    @include mobile {
+      width: 15px;
+    }
+
+    @media (max-width: 480px) {
+      width: 10px;
+    }
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1), transparent);
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1), transparent);
+  }
+
+  // Background pattern enhancement
+  &::before {
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(222, 0, 0, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(0, 71, 171, 0.05) 0%, transparent 50%),
+      linear-gradient(to right, rgba(255,255,255,1), transparent);
+      
+    @include mobile {
+      background: linear-gradient(to right, rgba(255,255,255,1), transparent);
+    }
+  }
+
+  &:hover {
+    .marquee-content {
+      animation-duration: 20s;
+      
+      @include mobile {
+        animation-duration: 12s;
+      }
+    }
+  }
+
+  // Loading animation
+  .brand-item {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+    
+    @include mobile {
+      animation-duration: 0.4s;
+    }
+    
+    @for $i from 1 through 20 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.08}s;
+        
+        @include mobile {
+          animation-delay: #{$i * 0.05}s;
+        }
+      }
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // Interactive brand selection effect
+  .brand-item.selected {
+    .brand-image-container {
+      background: linear-gradient(135deg, #DE0000 0%, #0047AB 100%);
+      color: white;
+      
+      img {
+        filter: brightness(1.2) contrast(1.1);
+      }
+    }
+  }
+
+  // Focus states for accessibility
+  .speed-btn:focus,
+  .brand-item:focus {
+    outline: 2px solid #0047AB;
+    outline-offset: 2px;
+  }
+
+  // Touch-friendly interactions on mobile
+  @include mobile {
+    .brand-item {
+      -webkit-tap-highlight-color: rgba(222, 0, 0, 0.2);
+      tap-highlight-color: rgba(222, 0, 0, 0.2);
+    }
+  }
+
+  // Print styles
+  @media print {
+    .speed-controls,
+    .carousel-stats,
+    .mobile-trust-badge {
+      display: none;
+    }
+    
+    .marquee-content {
+      animation: none;
+    }
+  }
+
+  // High contrast mode support
+  @media (prefers-contrast: high) {
+    .carousel-title {
+      color: #000;
+      background: none;
+      -webkit-text-fill-color: initial;
+    }
+    
+    .brand-image-container {
+      border: 2px solid #000;
+    }
+  }
+
+  // Reduced motion support
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-content,
+    .brand-item,
+    .brand-image-container {
+      animation: none !important;
+      transition: none !important;
+    }
+    
+    .mobile-trust-badge {
+      animation: none !important;
+    }
+  }
+
+  // Performance optimization for mobile
+  @include mobile {
+    .brand-image-container {
+      will-change: transform;
+    }
+    
+    .marquee-content {
+      will-change: transform;
+    }
+  }
+
+  // Additional mobile landscape optimization
+  @media (max-width: 768px) and (orientation: landscape) {
+    .carousel-header {
+      margin: 0 auto 1rem;
+    }
+    
+    .carousel-title {
+      font-size: 1.6rem;
+    }
+    
+    .carousel-stats {
+      margin: 1.5rem auto 0;
+      padding: 1rem;
+    }
+  }
+}

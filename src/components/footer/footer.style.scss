@@ -1,0 +1,428 @@
+@import '../../styles/_media';
+
+// Variables for consistency
+$primary-bg: #0A0E00;
+$primary-text: #FFFFFF;
+$accent-red: #DE0000;
+$secondary-text: #9A9A9A;
+$border-color: rgba(255, 255, 255, 0.1);
+$hover-accent: #FF1A1A;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.footer {
+  background: linear-gradient(135deg, $primary-bg 0%, #0F1400 100%);
+  color: $primary-text;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle background pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(222, 0, 0, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(222, 0, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    position: relative;
+    z-index: 1;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 2rem 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      gap: 1.5rem;
+      padding: 1.5rem 1rem;
+    }
+  }
+
+  // Left Content Section
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 0;
+    max-width: 600px;
+    
+    @include mobile {
+      font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+  }
+
+  &__highlight {
+    color: $accent-red;
+    position: relative;
+    transition: $transition;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: $accent-red;
+      transition: $transition;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+  }
+
+  &__social {
+    margin-top: 2.5rem;
+
+    @include mobile {
+      margin-top: 1.5rem;
+    }
+  }
+
+  &__social-label {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: $secondary-text;
+  }
+
+  // Social Links
+  .social-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+
+    &__item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid $border-color;
+      border-radius: 12px;
+      transition: $transition;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: $transition;
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: $accent-red;
+        box-shadow: 
+          0 10px 25px rgba(222, 0, 0, 0.2),
+          0 0 0 1px rgba(222, 0, 0, 0.1);
+
+        &::before {
+          left: 100%;
+        }
+
+        img {
+          transform: scale(1.1);
+          filter: brightness(1.2);
+        }
+      }
+
+      &:active {
+        transform: translateY(-2px);
+      }
+
+      img {
+        width: 24px;
+        height: 24px;
+        transition: $transition;
+        filter: brightness(0.9);
+      }
+
+      &.instagram-icon img {
+        border-radius: 6px;
+      }
+    }
+  }
+
+  // Right Contact Section
+  &__contact {
+    padding-left: 2rem;
+
+    @include mobile {
+      padding-left: 0;
+    }
+  }
+
+  &__contact-title,
+  &__connect-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, $accent-red, transparent);
+      border-radius: 2px;
+    }
+
+    @include mobile {
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  // Addresses
+  &__addresses {
+    margin-bottom: 2rem;
+
+    @include mobile {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .address-item {
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &__title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: $primary-text;
+    }
+
+    &__content {
+      color: $secondary-text;
+      line-height: 1.6;
+      font-style: normal;
+      transition: $transition;
+
+      &:hover {
+        color: lighten($secondary-text, 10%);
+      }
+    }
+  }
+
+  // Connect Section
+  &__connect {
+    border-top: 1px solid $border-color;
+    padding-top: 1.5rem;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60px;
+      height: 1px;
+      background: $accent-red;
+    }
+  }
+
+  // Contact Items
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    transition: $transition;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.02);
+      transform: translateX(4px);
+    }
+
+    &__icon {
+      color: $accent-red;
+      font-size: 1.5rem;
+      margin-top: 0.125rem;
+      flex-shrink: 0;
+    }
+
+    &__content {
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    &__link {
+      color: $secondary-text;
+      text-decoration: none;
+      transition: $transition;
+      position: relative;
+
+      &:hover {
+        color: $primary-text;
+
+        &::after {
+          width: 100%;
+        }
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: $accent-red;
+        transition: $transition;
+      }
+    }
+
+    &__separator {
+      display: inline-block;
+      width: 1px;
+      height: 16px;
+      background: $secondary-text;
+      margin: 0 0.75rem;
+      opacity: 0.6;
+    }
+  }
+
+  // WhatsApp Contact
+  .whatsapp-contact {
+    margin-top: 1.5rem;
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: $secondary-text;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.875rem 1.25rem;
+      border: 1px solid $border-color;
+      border-radius: 50px;
+      background: rgba(37, 211, 102, 0.05);
+      transition: $transition;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.1), transparent);
+        transition: $transition;
+      }
+
+      &:hover {
+        color: $primary-text;
+        border-color: #25d366;
+        background: rgba(37, 211, 102, 0.1);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.2);
+
+        &::before {
+          left: 100%;
+        }
+
+        .whatsapp-contact__icon svg {
+          transform: scale(1.1);
+        }
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        width: 24px;
+        height: 24px;
+        transition: $transition;
+        filter: brightness(1.1);
+      }
+    }
+  }
+
+  // Enhanced mobile responsiveness
+  @media (max-width: 480px) {
+    &__container {
+      padding: 1.5rem 0.75rem;
+    }
+
+    .social-links {
+      justify-content: center;
+    }
+
+    .contact-item {
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-start;
+
+      &__icon {
+        margin-top: 0;
+      }
+    }
+
+    .whatsapp-contact__link {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  // Dark mode enhancements
+  @media (prefers-color-scheme: dark) {
+    .social-links__item {
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  // Reduced motion for accessibility
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
